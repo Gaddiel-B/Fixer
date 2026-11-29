@@ -1,0 +1,31 @@
+# Secrets and local environment
+.env
+.env.*
+!.env.example
+/config/config.local.php
+/integrations/n8n/.env
+/integrations/n8n/data/
+/backups/
+/storage/uploads/*
+!/storage/uploads/.htaccess
+/storage/logs/*
+!/storage/logs/.gitkeep
+# Python/ML artifacts
+/ml-service/.venv/
+/ml-service/venv/
+/ml-service/.env
+/ml-service/__pycache__/
+/ml-service/models/*.pt
+/ml-service/models/*.keras
+/ml-service/models/*.npz
+/ml-service/models/*.joblib
+/ml-service/models/training_report.json
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+/integrations/n8n/*.local.json
+__pycache__/
+*.pyc

@@ -1,0 +1,8 @@
+# Los scripts que se ejecutan dentro de contenedores Linux deben conservar LF,
+# aunque el repositorio se clone en Windows con core.autocrlf=true.
+*.sh   text eol=lf
+*.php  text eol=lf
+*.sql  text eol=lf
+*.json text eol=lf
+*.yml  text eol=lf
+Dockerfile text eol=lf

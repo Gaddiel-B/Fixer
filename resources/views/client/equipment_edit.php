@@ -1,0 +1,20 @@
+<?php use App\Helpers\{Csrf,Url}; ?>
+<div class="row justify-content-center"><div class="col-xl-9 col-lg-10">
+    <div class="d-flex justify-content-between flex-wrap gap-2 align-items-end mb-4"><div><span class="small text-uppercase text-primary fw-bold">Mi inventario</span><h1 class="h3 fw-bold mb-1">Editar equipo</h1><p class="text-muted mb-0">Actualiza la identificación y la periodicidad de mantenimiento.</p></div><a class="btn btn-fixer-outline" href="<?= Url::public('client/equipment_detail.php?id='.(int)$equipment['id']) ?>">Cancelar</a></div>
+    <form method="post" class="card fixer-card p-4 p-lg-5"><?= Csrf::field() ?>
+        <h2 class="h5 fw-bold mb-3">Identificación</h2><div class="row g-3">
+            <div class="col-md-6"><label class="form-label fw-semibold" for="name">Nombre del equipo *</label><input class="form-control" id="name" name="name" maxlength="100" required value="<?= htmlspecialchars($equipment['name']??'',ENT_QUOTES,'UTF-8') ?>"></div>
+            <div class="col-md-6"><label class="form-label fw-semibold" for="category_id">Tipo de equipo *</label><select class="form-select" id="category_id" name="category_id" required><option value="">Selecciona tipo</option><?php foreach($categories as $cat): ?><option value="<?= (int)$cat['id'] ?>" <?= (int)$equipment['category_id']===(int)$cat['id']?'selected':'' ?>><?= htmlspecialchars($cat['name'],ENT_QUOTES,'UTF-8') ?></option><?php endforeach; ?></select></div>
+            <div class="col-md-6"><label class="form-label fw-semibold" for="brand">Marca *</label><input class="form-control" id="brand" name="brand" maxlength="80" required value="<?= htmlspecialchars($equipment['brand']??'',ENT_QUOTES,'UTF-8') ?>"></div>
+            <div class="col-md-6"><label class="form-label fw-semibold" for="model">Modelo *</label><input class="form-control" id="model" name="model" maxlength="80" required value="<?= htmlspecialchars($equipment['model']??'',ENT_QUOTES,'UTF-8') ?>"></div>
+            <div class="col-md-6"><label class="form-label fw-semibold" for="serial_number">Número de serie</label><input class="form-control font-monospace" id="serial_number" name="serial_number" maxlength="100" value="<?= htmlspecialchars($equipment['serial_number']??'',ENT_QUOTES,'UTF-8') ?>"></div>
+            <div class="col-md-6"><label class="form-label fw-semibold" for="purchase_date">Fecha de adquisición</label><input class="form-control" type="date" id="purchase_date" name="purchase_date" max="<?= date('Y-m-d') ?>" value="<?= htmlspecialchars($equipment['purchase_date']??'',ENT_QUOTES,'UTF-8') ?>"></div>
+        </div>
+        <hr class="my-4"><h2 class="h5 fw-bold mb-3">Plan de mantenimiento</h2><div class="row g-3">
+            <div class="col-md-6"><label class="form-label fw-semibold" for="last_maintenance_date">Último mantenimiento</label><input class="form-control" type="date" id="last_maintenance_date" name="last_maintenance_date" max="<?= date('Y-m-d') ?>" value="<?= htmlspecialchars($equipment['last_maintenance_date']??'',ENT_QUOTES,'UTF-8') ?>"></div>
+            <div class="col-md-6"><label class="form-label fw-semibold" for="maintenance_frequency_days">Frecuencia (días) *</label><input class="form-control" type="number" id="maintenance_frequency_days" name="maintenance_frequency_days" min="1" max="1095" required value="<?= (int)$equipment['maintenance_frequency_days'] ?>"></div>
+            <div class="col-12"><label class="form-label fw-semibold" for="notes">Notas y observaciones</label><textarea class="form-control" id="notes" name="notes" rows="4" maxlength="3000"><?= htmlspecialchars($equipment['notes']??'',ENT_QUOTES,'UTF-8') ?></textarea></div>
+        </div>
+        <div class="d-flex justify-content-end gap-2 mt-4 pt-3 border-top"><a href="<?= Url::public('client/equipment_detail.php?id='.(int)$equipment['id']) ?>" class="btn btn-fixer-outline">Cancelar</a><button class="btn btn-fixer-primary"><i class="bi bi-check2-circle me-1"></i> Guardar cambios</button></div>
+    </form>
+</div></div>
