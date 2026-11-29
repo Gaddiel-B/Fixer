@@ -1,4 +1,0 @@
-<?php
-require_once __DIR__ . '/../../app/bootstrap.php';
-use App\Helpers\{Database,View};use App\Middleware\RoleMiddleware;use App\Services\MlPredictionService;
-RoleMiddleware::handle('admin');$days=max(1,min(30,(int)($_GET['days']??14)));$result=MlPredictionService::getDemandForecast($days);$pdo=Database::getConnection();try{$stmt=$pdo->prepare("INSERT INTO ml_predictions (reference_type,reference_id,model_type,model_version,input_payload,output_payload,latency_ms) VALUES ('platform',NULL,'tensorflow_demand',:version,:input,:output,NULL)");$stmt->execute(['version'=>$result['model_version']??'unknown','input'=>json_encode(['days'=>$days]),'output'=>json_encode($result,JSON_UNESCAPED_UNICODE)]);}catch(Throwable $e){error_log('Fixer demand audit: '.$e->getMessage());}View::render('admin.demand_forecast',['title'=>'Pronóstico de demanda — Fixer','result'=>$result,'days'=>$days],'dashboard');
